@@ -1,0 +1,225 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #03030c;
+    color: white;
+    font-family: 'Apple SD Gothic Neo', sans-serif;
+    overflow: hidden; /* 기본 스크롤바를 완전히 숨김 (자바스크립트로 제어하므로) */
+}
+
+/* 상단 고정 대제목 스타일 */
+.main-title {
+    position: fixed;
+    top: 5%; /* 화면 상단에서 5% 내려온 위치 */
+    left: 50%;
+    transform: translateX(-50%); /* 정확한 화면 정중앙 정렬 */
+    font-size: 50px;
+    font-weight: 300;
+    letter-spacing: 6px; /* 글자 자간을 넓혀서 SF 영화 같은 세련된 느낌 */
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.6); /* 글자 뒤 은은한 광채 효과 */
+    z-index: 100; /* 행성 이미지 뒤로 숨지 않도록 맨 위 레이어로 설정 */
+}
+
+/* 고정 버튼 스타일 */
+.nav-buttons {
+    position: fixed;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 100;
+}
+
+.nav-btn {
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: #00ffcc;
+    color: #03030c;
+    box-shadow: 0 0 15px #00ffcc;
+    border-color: #00ffcc;
+}
+
+/* 우주 전체 격자 (움직임의 주체) */
+.universe-grid {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1); /* 상하좌우 이동의 부드러움 조절 */
+}
+
+/* 각 층 (Level) 설정 */
+.universe-level {
+    width: 100%;
+    height: 100vh;
+    position: absolute;
+    left: 0;
+}
+
+/* 은하층은 위쪽에 배치 */
+.level-galaxy {
+    top: -100vh;
+}
+
+/* 행성층은 기본 위치에 배치 */
+.level-planet {
+    top: 0;
+}
+
+/* 가로 배열을 위한 래퍼 */
+.space-wrapper {
+    display: flex;
+    width: max-content; /* 자식 요소들의 너비만큼 길어짐 */
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 각 천체 화면 단위 */
+.space-item {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 천체 그래픽 공통 */
+.cosmic-body {
+    border-radius: 50%;
+    margin-bottom: 40px;
+}
+
+/* 행성 디자인 */
+/* 행성 및 항성 디자인 (이미지 매칭 형식) */
+.planet-sun     { width: 380px; height: 380px; background-image: url('images/태양.jpg'); background-size: cover; }
+.planet-mercury { width: 100px; height: 100px; background-image: url('images/수성.png'); background-size: cover; }
+.planet-venus   { width: 180px; height: 180px; background-image: url('images/금성.jpg'); background-size: cover; }
+.planet-earth   { width: 220px; height: 220px; background-image: url('images/지구.png'); background-size: cover; }
+.planet-mars    { width: 140px; height: 140px; background-image: url('images/화성.jpg'); background-size: cover; }
+.planet-jupiter { width: 340px; height: 340px; background-image: url('images/목성.png'); background-size: cover; }
+.planet-saturn  { width: 300px; height: 300px; background-image: url('images/토성.jpg'); background-size: cover; }
+.planet-uranus  { width: 240px; height: 240px; background-image: url('images/천왕성.jpg'); background-size: cover; }
+.planet-neptune { width: 230px; height: 230px; background-image: url('images/해왕성.jpg'); background-size: cover; }
+.planet-pluto   { width: 80px;  height: 80px;  background-image: url('images/명왕성.png'); background-size: cover; }
+/* 은하 디자인 */
+.galaxy-milky { width: 350px; height: 200px; background: radial-gradient(ellipse at center, #ffffff 0%, #7f00ff 50%, transparent 100%); transform: rotateX(50deg); box-shadow: 0 0 60px #7f00ff; }
+.galaxy-andromeda { width: 400px; height: 220px; background: radial-gradient(ellipse at center, #ffffff 0%, #00ffcc 60%, transparent 100%); transform: rotateX(45deg); box-shadow: 0 0 60px #00ffcc; }
+.galaxy-whirlpool { width: 280px; height: 160px; background: radial-gradient(ellipse at center, #ffffff 0%, #00bcff 50%, transparent 100%); transform: rotateX(50deg); box-shadow: 0 0 50px #00bcff; }
+.galaxy-sombrero { width: 380px; height: 130px; background: radial-gradient(ellipse at center, #ffffff 0%, #ffcc00 30%, #ff6600 60%, transparent 100%); transform: rotateX(50deg); box-shadow: 0 0 50px #ff6600; }
+.galaxy-pinwheel { width: 300px;height: 300px; background: radial-gradient(circle at center, #ffffff 0%, #a0c4ff 40%, #4a4e69 80%, transparent 100%); transform: rotateX(20deg); box-shadow: 0 0 70px #a0c4ff; border-radius: 50%; }
+.blackhole { width: 150px; height: 150px; background: #000000; border: 8px solid #ff6600; box-shadow: 0 0 80px #ff3300, inset 0 0 20px #000000; }
+
+/* 하단 텍스트 정보 UI (요청하신 이름과 크기만 포함) */
+.info-box {
+    text-align: center;
+}
+
+.info-box h2 {
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-weight: 400;
+}
+
+.info-box .size {
+    font-size: 1.2rem;
+    color: #00ffcc;
+    letter-spacing: 1px;
+}
+
+/* style.css 맨 아래나 천체 그래픽 공통 구역에 추가 */
+.cosmic-body {
+    cursor: pointer; /* 마우스를 올리면 클릭 가능한 손가락 모양으로 변경 */
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease; /* 커질 때 부드럽게 연출 */
+}
+
+/* 행성에 마우스를 올렸을 때 1.1배 커지고 광채가 진해짐 */
+.cosmic-body:hover {
+    transform: scale(1.1);
+}
+
+
+
+
+/* ==========================================
+   단순하고 깔끔한 정보창 (Modal) 스타일
+========================================== */
+
+.cosmic-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0; 
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.cosmic-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: #111116;
+    border: 2px solid #ffffff;
+    padding: 35px 30px;
+    border-radius: 8px;
+    width: 420px; /* 설명글을 위해 너비를 아주 살짝 늘렸습니다 */
+    text-align: center;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+#modal-title {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.modal-size {
+    font-size: 1.05rem;
+    color: #00ffcc;
+    margin-bottom: 20px;
+}
+
+/* 💡 새로 추가된 본문 설명글 스타일 */
+.modal-desc {
+    font-size: 0.95rem;
+    color: #ffffff;
+    line-height: 1.6;        /* 줄간격을 넓혀 가독성 향상 */
+    word-break: keep-all;    /* 한글 단어가 어색하게 잘리지 않게 설정 */
+    text-align: left;        /* 설명글은 좌측정렬이 읽기 편합니다 */
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>인터랙티브 2D 우주 탐사</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1 class="main-title">태양계 </h1>
+
+    <div class="nav-buttons">
+        <button id="btn-up" class="nav-btn">▲ 은하 차원으로</button>
+        <button id="btn-down" class="nav-btn">▼ 태양계로</button>
+    </div>
+
+    <div class="universe-grid">
+
+        <div class="universe-level level-galaxy">
+            <div class="space-wrapper">
+                <div class="space-item">
+                    <div class="cosmic-body galaxy-milky" data-name="우리 은하 (Milky Way)" data-size="약 100,000 광년" data-desc="우리 태양계가 속해 있는 은하로, 약 2,000억 개의 별들이 거대한 소용돌이 구조를 이루고 있습니다."></div>
+                    <div class="info-box">
+                        <h2>우리 은하 (Milky Way)</h2>
+                        <p class="size">크기: 약 100,000 광년</p>
+                    </div>
+                </div>
+
+                <div class="space-item">
+                    <div class="cosmic-body galaxy-andromeda" data-name="안드로메다 은하" data-size="약 220,000 광년" data-desc="우리은하에서 가장 가까운 거대 나선 은하입니다. 현재 우리은하를 향해 접근 중이며 수십억 년 뒤 충돌할 예정입니다."></div>
+                    <div class="info-box">
+                        <h2>안드로메다 은하</h2>
+                        <p class="size">크기: 약 220,000 광년</p>
+                    </div>
+                </div>
+
+                <div class="space-item">
+                    <div class="cosmic-body galaxy-whirlpool" data-name="소용돌이 은하 (M51)" data-size="약 76,000 광년" data-desc="은하 하면 떠오르는 가장 완벽한 소용돌이 모양을 가진 나선 은하입니다. 커다란 본체 은하가 옆에 있는 작은 위성 은하를 중력으로 붙잡고 있는 독특하고 아름다운 모습을 하고 있어 우주 교과서의 단골손님입니다."></div>
+                    <div class="info-box">
+                        <h2>소용돌이 은하 (M51)</h2>
+                        <p class="size">크기: 약 76,000 광년</p>
+                    </div>
+                </div>
+
+                <div class="space-item">
+                    <div class="cosmic-body galaxy-sombrero" data-name="솜브레로 은하 (M104)" data-size="약 50,000 광년" data-desc="가운데 은하 핵이 볼록하고 밝게 솟아 있고, 테두리에 시커먼 우주 먼지 띠가 선명하게 둘려 있어 마치 멕시코의 전통 모자인 '솜브레로'를 닮은 독특한 은하입니다."></div>
+                    <div class="info-box">
+                        <h2>솜브레로 은하 (M104)</h2>
+                        <p class="size">크기: 약 50,000 광년</p>
+                    </div>
+                </div>
+
+                <div class="space-item">
+                    <div class="cosmic-body galaxy-pinwheel" data-name="바람개비 은하 (M101)" data-size="약 170,000 광년" data-desc="이름 그대로 바람개비처럼 나선 팔이 사방으로 시원하게 뻗어 나가는 거대 은하입니다. 우리 은하보다 훨씬 크며, 지구에서 바라봤을 때 정면이 뚜렷하게 보여 매우 화려한 모습을 자랑합니다."></div>
+                    <div class="info-box">
+                        <h2>바람개비 은하 (M101)</h2>
+                        <p class="size">크기: 약 170,000 광년</p>
+                    </div>
+                </div>
+
+                <div class="space-item">
+                    <div class="cosmic-body blackhole" data-name="초거대 블랙홀 (M87*)" data-size="약 400억 km" data-desc="M87 은하 중심에 위치한 인류 최초로 촬영 성공한 초거대 블랙홀입니다. 태양 질량의 약 65억 배에 달합니다."></div>
+                    <div class="info-box">
+                        <h2>초거대 블랙홀 (M87*)</h2>
+                        <p class="size">크기: 약 400억 km</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="universe-level level-planet">
+            <div class="space-wrapper">
+
+                <div class="space-item">
+                    <div class="cosmic-body planet-sun" data-name="태양 (Sun)" data-size="1,392,700 km" data-desc="태양계의 중심에서 스스로 빛을 내는 거대한 항성입니다. 태양계 전체 질량의 약 99.8%를 차지하는 절대적인 존재입니다."></div>
+                    <div class="info-box">
+                        <h2>태양 (Sun)</h2>
+                        <p class="size">크기: 1,392,700 km</p>
+                    </div>
+                </div>
+
+                <div class="space-item">
+                    <div class="cosmic-body planet-mercury" data-name="수성 (Mercury)" data-size="4,879 km" data-desc="태양과 가장 가까운 행성입니다. 대기가 거의 없어 운석 구덩이가 그대로 남아있고, 낮과 밤의 온도 차가 600도 이상 벌어집니다."></div>
+                    <div class="info-box">
+                        <h2>수성 (Mercury)</h2>
+                        <p class="size">크기: 4,879 km</p>
+                    </div>
+                </div>
+
+                <div class="space-item">
+                    <div class="cosmic-body planet-venus" data-name="금성 (Venus)" data-size="12,104 km" data-desc="두꺼운 이산화탄소 대기층으로 덮여 있어 무시무시한 온실효과가 일어나는 행성입니다. 표면 온도가 약 460도로 태양계에서 가장 뜨겁습니다."></div>
+                    <div class="info-box">
+                        <h2>금성 (Venus)</h2>
+                        <p class="size">크기: 12,104 km</p>
+                    </div>
+                </div>
+
+                <div class="space-item">
+                    <div class="cosmic-body planet-earth" data-name="지구 (Earth)" data-size="12,742 km" data-desc="물과 대기, 그리고 적당한 온도가 유지되어 우주에서 유일하게 생명체가 살아가고 있는 우리의 푸른 고향 행성입니다."></div>
+                    <div class="info-box">
+                        <h2>지구 (Earth)</h2>
+                        <p class="size">크기: 12,742 km</p>
+                    </div>
+                </div>
+
+                <div class="space-item">
+                    <div class="cosmic-body planet-mars" data-name="화성 (Mars)" data-size="6,779 km" data-desc="표면이 산화철 성분의 붉은 흙으로 덮여 있어 빨갛게 보이는 행성입니다. 인류가 미래에 정착할 1순위 후보지로 꼽힙니다."></div>
+                    <div class="info-box">
+                        <h2>화성 (Mars)</h2>
+                        <p class="size">크기: 6,779 km</p>
+                    </div>
+                </div>
+
+                <div class="space-item">
+                    <div class="cosmic-body planet-jupiter" data-name="목성 (Jupiter)" data-size="139,820 km" data-desc="태양계에서 가장 거대한 가스 행성입니다. 지구보다 11배나 크며, 표면에는 수백 년째 불고 있는 거대한 폭풍인 '대적점'이 있습니다."></div>
+                    <div class="info-box">
+                        <h2>목성 (Jupiter)</h2>
+                        <p class="size">크기: 139,820 km</p>
+                    </div>
+                </div>
+
+                <div class="space-item">
+                    <div class="cosmic-body planet-saturn" data-name="토성 (Saturn)" data-size="116,460 km" data-desc="얼음과 암석 파편으로 이루어진 아름답고 거대한 고리를 가진 행성입니다. 밀도가 매우 낮아 물에 띄울 수 있다면 둥둥 뜰 정도입니다."></div>
+                    <div class="info-box">
+                        <h2>토성 (Saturn)</h2>
+                        <p class="size">크기: 116,460 km</p>
+                    </div>
+                </div>  
+
+                <div class="space-item">
+                    <div class="cosmic-body planet-uranus" data-name="천왕성 (Uranus)" data-size="50,724 km" data-desc="자전축이 약 98도 옆으로 완전히 누워있어 옆으로 누운 채 굴러가듯 태양을 공전하는 독특하고 차가운 얼음 가스 행성입니다."></div>
+                    <div class="info-box">
+                        <h2>천왕성 (Uranus)</h2>
+                        <p class="size">크기: 50,724 km</p>
+                    </div>
+                </div>
+
+                <div class="space-item">
+                    <div class="cosmic-body planet-neptune" data-name="해왕성 (Neptune)" data-size="49,244 km" data-desc="태양계의 가장 끝에 있는 푸른빛의 행성입니다. 대기 상층부의 메탄 성분 때문에 청록색을 띠며, 우주에서 가장 강력한 초속 600m의 강풍이 붑니다."></div>
+                    <div class="info-box">
+                        <h2>해왕성 (Neptune)</h2>
+                        <p class="size">크기: 49,244 km</p>
+                    </div>
+                </div>
+
+                <div class="space-item">
+                    <div class="cosmic-body planet-pluto" data-name="명왕성 (Pluto)" data-size="2,376 km" data-desc="과거 태양계의 9번째 행성이었으나, 크기가 너무 작고 궤도가 불안정하여 현재는 '왜소행성'으로 분류된 슬픈 사연의 천체입니다."></div>
+                    <div class="info-box">
+                        <h2>명왕성 (Pluto)</h2>
+                        <p class="size">크기: 2,376 km</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <div id="cosmic-modal" class="cosmic-modal">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <h2 id="modal-title">이름</h2>
+            <p id="modal-size" class="modal-size">크기</p>
+            <p id="modal-desc" class="modal-desc">상세 설명</p> </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
